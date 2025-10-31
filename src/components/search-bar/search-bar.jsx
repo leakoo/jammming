@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import {faMagnifyingGlass} from '@fortawesome/free-solid-svg-icons';
+import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
+import toast from "../../util/toast/toast.js";
 import "./search-bar.css";
 
 const SearchBar = (props) => {
@@ -17,8 +18,9 @@ const SearchBar = (props) => {
 
     if (Search.trim() !== "") {
       props.onSearch(Search);
+      toast("Loading . . .");
     } else {
-      alert("Please enter a song name");
+      toast("No results found");
     }
   };
 
@@ -36,11 +38,11 @@ const SearchBar = (props) => {
         }}
         required
       />
-      
-      <button 
+
+      <button
         className="searchButton"
         aria-label="Search button"
-        type="button" 
+        type="button"
         onClick={handleSearch}
       >
         <FontAwesomeIcon icon={faMagnifyingGlass} />
