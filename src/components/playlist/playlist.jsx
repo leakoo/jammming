@@ -1,12 +1,13 @@
 import { useCallback, useState } from "react";
 import "./playlist.css";
 import TrackList from "../tracklist/tracklist.jsx";
+import toast from "../../util/toast/toast.js";
 
 function Playlist(props) {
   const [playlistNameInput, setPlaylistNameInput] = useState(
     props.playlistName
   );
-  
+
   const handleNameChange = useCallback(
     (e) => {
       setPlaylistNameInput(e.target.value);
@@ -17,9 +18,13 @@ function Playlist(props) {
 
   const handleClick = () => {
     if (props.playlistTracks.length === 0) {
-      alert('Your playlist is empty. Please add some songs before saving.');
+      toast("Add songs to playlist");
       return;
-    };
+    }
+    else if (playlistNameInput.trim() === "") {
+      toast("Name the playlist");
+      return;
+    }
     props.onSave();
     setPlaylistNameInput("");
   };
