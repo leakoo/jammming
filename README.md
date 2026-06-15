@@ -1,6 +1,7 @@
 # Jammming
 
 Jammming is a web application built with React that allows users to search for songs using the Spotify API, add them to a custom playlist, and save the playlist directly to their Spotify account.
+Note: Spotify restricted Web API access to Premium subscribers in 2024, breaking this app entirely. Search and playlist functionality no longer work without a Premium account on the developer side. The code remains as built, this was an external API change outside of my control.
 
 
 ## Screenshots
